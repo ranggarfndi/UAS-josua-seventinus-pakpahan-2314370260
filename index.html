@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOKO JERSEY BOSI - Premium Online Shopping</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        /* Custom CSS - style.css equivalent */
+        :root {
+            --primary-color: #3ad10cff;
+            --secondary-color: #16c60dff;
+            --accent-color: #e74c3c;
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+            --light-text: #ecf0f1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+        }
+
+        /* Header/Navbar */
+        .navbar {
+            background-color: var(--primary-color);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--light-text);
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--light-text);
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #fff;
+            min-height: calc(100vh - 56px);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 56px;
+        }
+
+        .sidebar .nav-link {
+            color: var(--dark-text);
+            padding: 12px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: var(--light-bg);
+            color: var(--secondary-color);
+        }
+
+        .sidebar .nav-link.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px;
+            background-color: #fff;
+            min-height: calc(100vh - 56px);
+        }
+
+        /* Products */
+        .product-card {
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-title {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .product-price {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 20px 0;
+        }
+
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--light-text);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .sidebar {
+                min-height: auto;
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar/Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="JO223.jpg" alt="LuxeMart logo - modern shopping cart icon with premium gold accents" height="40" class="d-inline-block align-top me-2">
+                TOKO JERSEY BOSI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="loadContent('home')">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="loadContent('products')">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="loadContent('about')">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="loadContent('contact')">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <div class="col-lg-2 col-md-3 sidebar p-0">
+                <div class="list-group list-group-flush">
+                    <a href="#" class="list-group-item list-group-item-action active" onclick="loadContent('home')">
+                        <i class="bi bi-house me-2"></i> Home
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" onclick="loadContent('products')">
+                        <i class="bi bi-bag me-2"></i> Products
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" onclick="loadContent('categories')">
+                        <i class="bi bi-tags me-2"></i> Categories
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" onclick="loadContent('about')">
+                        <i class="bi bi-info-circle me-2"></i> About Us
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" onclick="loadContent('contact')">
+                        <i class="bi bi-envelope me-2"></i> Contact
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-lg-10 col-md-9 main-content" id="content-area">
+                <!-- Dynamic content will be loaded here -->
+                <div id="home-content">
+                    <div class="hero-section mb-5 text-center">
+                        <img src="lokok.jpg" alt="Modern e-commerce banner featuring LuxeMart's premium products with elegant packaging" class="img-fluid rounded mb-4">
+                        <h1>Welcome to TOKO JERSEY BOSI</h1>
+                        <p class="lead">Find the latest at the online jersey store</p>
+                        <button class="btn btn-primary btn-lg" onclick="loadContent('products')">Shop Now</button>
+                    </div>
+
+                    <div class="featured-products mb-5">
+                        <h2 class="mb-4">Featured Products</h2>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card product-card">
+                                    <img src="lo23.png" class="card-img-top product-img" alt="Premium leather wallet with multiple card slots and elegant stitching">
+                                    <div class="card-body">
+                                        <h5 class="card-title product-title">KAOS JERSEY</h5>
+                                        <p class="card-text">lightweight and soft jersey T-shirt</p>
+                                        <p class="product-price">Rp.122.788</p>
+                                        <a href="#" class="btn btn-outline-primary">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card product-card">
+                                    <img src="mju.jpg" class="card-img-top product-img" alt="Wireless earbuds with charging case in sleek black finish">
+                                    <div class="card-body">
+                                        <h5 class="card-title product-title">KAOS JERSEY KEREN</h5>
+                                        <p class="card-text">comfortable jersey T-shirt</p>
+                                        <p class="product-price">Rp.124.999</p>
+                                        <a href="#" class="btn btn-outline-primary">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card product-card">
+                                    <img src="uyi.png" class="card-img-top product-img" alt="Smart watch with fitness tracking features and elegant display">
+                                    <div class="card-body">
+                                        <h5 class="card-title product-title">VEKTOR JERSEY</h5>
+                                        <p class="card-text">Warm and soft jersey T-shirt</p>
+                                        <p class="product-price">Rp.114.998</p>
+                                        <a href="#" class="btn btn-outline-primary">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other content templates (hidden by default) -->
+                <div id="products-content" style="display: none;">
+                    <h2>Our Products</h2>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card product-card">
+                                <img src="fgy.jpg" class="card-img-top product-img" alt="Smartphone with large screen and premium metallic finish">
+                                <div class="card-body">
+                                    <h5 class="card-title product-title">JERSEY KEREN</h5>
+                                    <p class="card-text">SOFT AND COMFORTABLE FABRIC.</p>
+                                    <p class="product-price">Rp.156.232</p>
+                                    <a href="#" class="btn btn-outline-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card product-card">
+                                <img src="uyi.png" class="card-img-top product-img" alt="Laptop with ultra-thin design and high-resolution display">
+                                <div class="card-body">
+                                    <h5 class="card-title product-title">baju nyaman dan lembut</h5>
+                                    <p class="card-text">simple T-shirt.</p>
+                                    <p class="product-price">Rp.145.199</p>
+                                    <a href="#" class="btn btn-outline-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card product-card">
+                                <img src="vbn.png" class="card-img-top product-img" alt="Noise cancelling headphones with premium cushions and foldable design">
+                                <div class="card-body">
+                                    <h5 class="card-title product-title">Kaos jersey Bola</h5>
+                                    <p class="card-text">light and durable jersey T-shirt</p>
+                                    <p class="product-price">Rp.137.299</p>
+                                    <a href="#" class="btn btn-outline-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="categories-content" style="display: none;">
+                    <h2>Product Categories</h2>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card mb-4">
+                                <img src="uyi.png" class="card-img-top" alt="Collection of electronics including smartphones, laptops, and accessories">
+                                <div class="card-body">
+                                    <h5 class="card-title">Kaos JERSEY RINGAN</h5>
+                                    <p class="card-text">jersey Distro t-shirt</p>
+                                    <a href="#" class="btn btn-primary" onclick="loadContent('products')">Browse</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card mb-4">
+                                <img src="vbn.png" class="card-img-top" alt="Fashionable clothing items displayed on mannequins">
+                                <div class="card-body">
+                                    <h5 class="card-title">KAOS jersey</h5>
+                                    <p class="card-text">Distro terate flower t-shirt</p>
+                                    <a href="#" class="btn btn-primary" onclick="loadContent('products')">Browse</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card mb-4">
+                                <img src="hot.png" class="card-img-top" alt="Home decor items including vases, candles, and artwork">
+                                <div class="card-body">
+                                    <h5 class="card-title">Kaos jersey Distro</h5>
+                                    <p class="card-text">Cool psht t-shirt, premium cool material</p>
+                                    <a href="#" class="btn btn-primary" onclick="loadContent('products')">Browse</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="about-content" style="display: none;">
+                    <h2>About KAOS JERSEY</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="mek.jpg" class="img-fluid rounded mb-4" alt="Modern LuxeMart storefront with elegant display windows and minimalist design">
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Our Story</h3>
+                            <p>A jersey, in general, is a sports garment or uniform worn in various sports to identify team members and distinguish them from other teams.</p>
+                            <h3>Our Mission</h3>
+                            <p>The vision and mission of a jersey shop can be formulated with a focus on providing quality products, excellent service, and positive contributions to the sports community.</p>
+                            <h3>Our Values</h3>
+                            <ul>
+                                <li>Quality above all else</li>
+                                <li>Exceptional customer service</li>
+                                <li>Sustainable luxury</li>
+                                <li>Innovation in retail</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="contact-content" style="display: none;">
+                    <h2>Contact Us</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <form>
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </form>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Our Location</h3>
+                            <img src="hyyy.jpeg" class="img-fluid rounded mb-3" alt="Google Maps location pin showing LuxeMart headquarters in downtown area">
+                            <p><strong>Address:</strong> MEDAN</p>
+                            <p><strong>Phone:</strong> (082180779976)</p>
+                            <p><strong>Email:</strong> josuapakpahan870@gmail.com</p>
+                            <p><strong>Hours:</strong> Monday-Friday: 9AM-6PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>KAOS JERSEY BOSI</h5>
+                    <p>KHUSUS MEDAN DAN SEKITARNYA</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" onclick="loadContent('home')">Home</a></li>
+                        <li><a href="#" onclick="loadContent('products')">Products</a></li>
+                        <li><a href="#" onclick="loadContent('about')">About Us</a></li>
+                        <li><a href="#" onclick="loadContent('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Connect With Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="me-2">Facebook</a>
+                        <a href="#" class="me-2">Instagram</a>
+                        <a href="#" class="me-2">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2023 TOKO JERSEY. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom JavaScript -->
+    <script>
+        // Function to load content dynamically
+        function loadContent(section) {
+            // Hide all content sections
+            const sections = ['home', 'products', 'categories', 'about', 'contact'];
+            sections.forEach(sec => {
+                document.getElementById(`${sec}-content`).style.display = 'none';
+            });
+
+            // Show the requested section
+            document.getElementById(`${section}-content`).style.display = 'block';
+
+            // Update active menu item in sidebar
+            const menuItems = document.querySelectorAll('.sidebar .list-group-item');
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Find the corresponding menu item and make it active
+            const newActiveItem = Array.from(menuItems).find(item => {
+                return item.textContent.trim().toLowerCase().includes(section);
+            });
+            
+            if (newActiveItem) {
+                newActiveItem.classList.add('active');
+            }
+        }
+
+        // Initialize the page with home content
+        document.addEventListener('DOMContentLoaded', function() {
+            loadContent('home');
+        });
+    </script>
+</body>
+</html>
